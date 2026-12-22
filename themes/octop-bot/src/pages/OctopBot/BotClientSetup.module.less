@@ -1,0 +1,600 @@
+// Start and sign-in pages: Chief's stage on the left, the way in on the right.
+.window {
+  // Chief's rose: the Bot client's own accent is neutral black and white.
+  --chief-rose: #e85d75;
+  position: absolute;
+  inset: 0;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(340px, 45%) minmax(0, 1fr);
+  grid-template-rows: minmax(100%, auto);
+  overflow: auto;
+  background: var(--fn-bg-elevated);
+  color: var(--fn-text-primary);
+  // The empty strip above the form still moves the window.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 40px;
+    -webkit-app-region: drag;
+  }
+}
+.brand {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 8px 24px;
+  font-size: 16px;
+  font-weight: 650;
+  color: #fff;
+  -webkit-app-region: drag;
+}
+:global(html[data-octop-desktop-chrome="mac"]) .window {
+  // Keep the scrollable login screen below the native buttons, including in narrow windows.
+  top: min(
+    var(--window-controls-inset-start),
+    var(--window-chrome-top-band, 28px)
+  );
+  &::before {
+    position: fixed;
+  }
+}
+.welcome {
+  display: contents;
+}
+
+// ---- Chief's stage ----
+.identity {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 10px;
+  padding: 72px clamp(28px, 4.5vw, 64px) 32px;
+  border-radius: 22px;
+  color: #fff;
+  background: radial-gradient(
+      80% 60% at 80% 10%,
+      rgba(255, 214, 170, 0.55),
+      transparent 60%
+    ),
+    radial-gradient(
+      70% 60% at 0% 100%,
+      rgba(120, 40, 120, 0.5),
+      transparent 60%
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--chief-rose) 70%, #fff) 0%,
+      var(--chief-rose) 45%,
+      color-mix(in srgb, var(--chief-rose) 62%, #3a0a24) 100%
+    );
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.16) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+    mask-image: linear-gradient(180deg, transparent, #000 40%, transparent);
+    pointer-events: none;
+  }
+}
+:global(html[data-theme="dark"]) .identity {
+  background: radial-gradient(
+      80% 60% at 80% 10%,
+      rgba(255, 150, 120, 0.26),
+      transparent 60%
+    ),
+    radial-gradient(70% 60% at 0% 100%, rgba(90, 30, 110, 0.6), transparent 60%),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--chief-rose) 38%, #2a0f1c) 0%,
+      color-mix(in srgb, var(--chief-rose) 24%, #1e0c16) 50%,
+      #170d14 100%
+    );
+}
+.chief {
+  margin: auto 0 0 -8px;
+  img {
+    display: block;
+    width: clamp(140px, 15vw, 210px);
+    height: auto;
+    filter: drop-shadow(0 18px 30px rgba(60, 0, 20, 0.35));
+  }
+}
+.heroTitle {
+  margin: 18px 0 0;
+  max-width: 12em;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.heroSub {
+  margin: 12px 0 0;
+  max-width: 26em;
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.86;
+}
+.features {
+  list-style: none;
+  margin: 24px 0 auto;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  width: min(100%, 30em);
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(10px);
+    font-size: 14px;
+  }
+  svg {
+    flex: none;
+  }
+}
+// The team at work: avatars slide through, the newest on duty, its last result beside it.
+.crew {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 30em);
+  margin-top: 28px;
+  padding: 8px 18px 8px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(10px);
+  font-size: 13.5px;
+}
+.crewStack {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-inline-start: 10px;
+}
+.crewMember {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-inline-start: -10px;
+  border-radius: 50%;
+  opacity: 0.82;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.45s,
+    box-shadow 0.45s;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    border-radius: 50%;
+    background: #fff;
+    object-fit: cover;
+  }
+  &[data-on-duty] {
+    z-index: 2;
+    opacity: 1;
+    transform: scale(1.14);
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.32),
+      0 6px 14px rgba(70, 0, 25, 0.35);
+    &::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      bottom: 0;
+      width: 10px;
+      height: 10px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: #3ddc84;
+      animation: onDuty 1.6s ease-out infinite;
+    }
+  }
+  &[data-entering] {
+    animation: crewIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  &[data-leaving] {
+    animation: crewOut 0.45s ease-in both;
+  }
+}
+.crewLine {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  overflow: hidden;
+  > span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    b {
+      font-weight: 650;
+    }
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.86;
+    }
+    svg {
+      flex: none;
+    }
+  }
+}
+.crewEntering {
+  animation: lineIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.crewLeaving {
+  animation: lineOut 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes onDuty {
+  0% {
+    box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(61, 220, 132, 0);
+  }
+}
+@keyframes crewIn {
+  from {
+    width: 0;
+    margin-inline-start: 0;
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes crewOut {
+  to {
+    width: 0;
+    margin-inline-start: 0;
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes lineIn {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+@keyframes lineOut {
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+// ---- The way in ----
+.copy {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  justify-self: center;
+  width: min(400px, calc(100% - 48px));
+  padding: 56px 0 32px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  > p {
+    margin: -6px 0 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--fn-text-secondary);
+    text-wrap: pretty;
+  }
+}
+.copy h1:focus {
+  outline: none;
+}
+// The Lynxce sign-in block: which account, the form, other ways in.
+.lynxceCard {
+  display: grid;
+  gap: 14px;
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--fn-text-secondary);
+  img {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+  }
+  > span:first-of-type {
+    flex: 1;
+    color: var(--fn-text-primary);
+    font-weight: 600;
+  }
+}
+.recommend {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--chief-rose);
+  background: color-mix(in srgb, var(--chief-rose) 10%, transparent);
+}
+// Third-party sign-in: official marks, same height as the fields.
+.thirdParty {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 10px;
+  :global(.octop-btn) {
+    height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  img {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+}
+.localOption {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--fn-border);
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+  &:hover:not(:disabled) {
+    border-color: var(--fn-border-input);
+    background: var(--fn-bg-hover);
+  }
+  &:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--chief-rose) 35%, transparent);
+    outline-offset: 2px;
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+  > span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+  }
+  strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  small {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--fn-text-secondary);
+  }
+  > svg:last-child {
+    flex: none;
+    color: var(--fn-text-tertiary);
+  }
+}
+.localIcon {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fn-bg-tertiary);
+  color: var(--fn-text-secondary);
+}
+.webForms {
+  width: 100%;
+  display: grid;
+  gap: 16px;
+}
+.form {
+  display: grid;
+  gap: 6px;
+  text-align: start;
+  label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+.password {
+  flex: 1 0 100%;
+  text-align: start;
+  display: grid;
+  gap: 4px;
+  small {
+    color: var(--fn-text-secondary);
+  }
+}
+.or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--fn-text-tertiary);
+  font-size: 12px;
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--fn-border);
+  }
+}
+
+// ---- Smaller windows ----
+@media (max-width: 1100px) {
+  .window {
+    grid-template-columns: minmax(320px, 42%) minmax(0, 1fr);
+  }
+  .heroSub {
+    display: none;
+  }
+  .features li {
+    font-size: 13px;
+  }
+  .crew {
+    font-size: 12.5px;
+  }
+}
+@media (max-height: 720px) {
+  .identity {
+    padding-top: 64px;
+  }
+  .features {
+    display: none;
+  }
+  .crew {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .window {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: start;
+  }
+  .brand {
+    padding-inline-start: 18px;
+  }
+  .identity {
+    // Clipped content would otherwise let the grid squeeze the banner.
+    min-height: max-content;
+    padding: 60px 20px 22px;
+  }
+  .chief img {
+    width: 110px;
+  }
+  .heroTitle {
+    font-size: 24px;
+  }
+  .heroSub,
+  .features,
+  .crew {
+    display: none;
+  }
+  .copy {
+    grid-column: 1;
+    grid-row: 2;
+    width: calc(100% - 32px);
+    padding: 24px 0 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crewMember,
+  .crewMember[data-on-duty]::after,
+  .crewEntering,
+  .crewLeaving {
+    animation: none !important;
+    transition: none;
+  }
+}
+
+.backBtn {
+  align-self: flex-start;
+  padding: 4px 10px;
+  margin-inline-start: -10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fn-text-secondary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
+  &:hover {
+    background: var(--fn-bg-hover);
+    color: var(--fn-text-primary);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--fn-border-focus, var(--chief-rose));
+    outline-offset: 2px;
+  }
+}
+
+.wechatBind {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+
+  > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+  }
+}
+
+.cloudTransition {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--fn-bg-elevated);
+  color: var(--fn-text-primary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloudTransition :global(.octop-spin-dot),
+  .cloudTransition :global(.octop-spin-dot-item) {
+    animation: none;
+  }
+}
+
+.cloudTransition ~ .welcome {
+  visibility: hidden;
+}
