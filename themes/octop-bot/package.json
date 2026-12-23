@@ -1,6 +1,6 @@
 {
   "name": "octop-bot",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "The Octop Bot web client as an Octop theme.",
   "license": "MIT",
