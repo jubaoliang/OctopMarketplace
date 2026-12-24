@@ -1,0 +1,20 @@
+id: runtime-health
+version: 0.2.1
+name: 运行健康
+description: 只读 Octop 轨迹接口，查看工具可靠性、回合结局、耗时与工具行为，不重复官方 Token 统计
+icon: icon.svg
+group: ops
+kind: tool
+entry: main.py
+
+apps:
+  - id: dashboard
+    name: 运行健康
+    labels:
+      zh: 运行健康
+      en: Runtime Health
+    description: 工具失败与耗时、回合结局、耗时构成、工具链与活跃时段
+    icon: activity
+    mode: esm
+    entry: ui/index.js
+    order: 20
