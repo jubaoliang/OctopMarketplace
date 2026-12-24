@@ -2,6 +2,8 @@ id: unit-convert
 version: 0.1.0
 name: 单位换算
 description: 长度、质量与温度单位互转
+name_en: Unit Convert
+description_en: Convert length, mass, and temperature.
 icon: icon.svg
 group: tools
 kind: tool

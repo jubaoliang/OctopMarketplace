@@ -2,6 +2,8 @@ id: fortune
 version: 0.2.2
 name: 抽签运势
 description: 掷骰子、今日运势与抽签，在聊天中展示结果卡片
+name_en: Fortune
+description_en: Roll dice, draw a lot, or see today's fortune as a chat card.
 icon: icon.svg
 group: fun
 kind: tool

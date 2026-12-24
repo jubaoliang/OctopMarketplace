@@ -2,6 +2,8 @@ id: bilibili-anime
 version: 0.2.4
 name: 哔哩哔哩番剧
 description: 在聊天中搜索哔哩哔哩番剧，并支持分集播放与切换
+name_en: Bilibili Anime
+description_en: Search Bilibili anime in chat, and play or switch episodes.
 icon: icon.svg
 group: media
 kind: tool

@@ -43,6 +43,8 @@ plugins/<id>/
 
 `plugin.yaml` 至少要有 `id`、`version`、`name`、`description`、`entry`、`kind`。
 
+`name` 和 `description` 写中文。另加 `name_en` 和 `description_en`，作为市场门户展示的英文名称和简介。缺少 `name_en` 时，构建会回退使用中文并打印警告。
+
 ## 新增主题
 
 主题是一套完整前端，不是换肤样式。只提交源码，以及一份写明构建方式的 `package.json` 清单。构建产物不入库。本地构建之后，Octop 读取 `theme.json`。现成示例在 `themes/theme-starter/`。

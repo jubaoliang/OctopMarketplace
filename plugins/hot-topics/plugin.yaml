@@ -2,6 +2,8 @@ id: hot-topics
 version: 0.2.2
 name: 热榜
 description: 查看微博、知乎与 Hacker News 热榜，在聊天中展示可点击列表
+name_en: Hot Topics
+description_en: Weibo, Zhihu, and Hacker News hot lists as a clickable chat card.
 icon: icon.svg
 group: news
 kind: tool
