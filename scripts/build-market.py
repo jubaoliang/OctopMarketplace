@@ -103,6 +103,10 @@ PLUGIN_EN: dict[str, tuple[str, str]] = {
     ),
     "pomodoro": ("Pomodoro", "Start a Pomodoro timer or countdown card in chat."),
     "qrcode": ("QR Code", "Turn text or a link into a QR code card."),
+    "runtime-health": (
+        "Runtime Health",
+        "Tool failures and latency, turn outcomes and tool behaviour from Octop trajectories, without token totals.",
+    ),
     "server-status": (
         "Server Status",
         "Show this server's OS, kernel, and CPU, memory, and disk load in chat.",
