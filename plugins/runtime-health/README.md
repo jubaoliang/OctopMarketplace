@@ -1,11 +1,11 @@
 # 运行健康（Runtime Health）
 
-当前版本 0.2.1。在 Octop 侧边栏「应用」中查看官方「Token 消耗统计」页没有的运行侧统计：工具可靠性、回合结局、耗时与工具行为。插件只读 Octop 的轨迹接口，不写数据库、不落统计文件，也不接触提示词正文。
+当前版本 0.2.2。在 Octop 侧边栏「应用」中查看官方「Token 消耗统计」页没有的运行侧统计：工具可靠性、回合结局、耗时与工具行为。插件只读 Octop 的轨迹接口，不写数据库、不落统计文件，也不接触提示词正文。
 
 ## 页面展示什么
 
 - 回合结局：成功 / 失败 / 中止 / 触顶 / 未结束的计数与百分比、失败原因分布（中英文名称，供应商错误附 `provider_status`）、重试过的回合数与可恢复回合数、异常回合列表（带日期筛选）。
-- 耗时：回合耗时直方图与最慢回合前 5（带日期筛选）、模型 / 工具 / 未归类的耗时构成、按模型的响应耗时分位表。
+- 耗时（两行）：第一行「回合耗时分布」直方图 + 「耗时构成」模型 / 工具 / 未归类堆叠条；第二行「最慢回合」前 5（带日期筛选）+ 「按模型的响应耗时」分位表。
 - 工具：工具调用榜（调用、失败、失败率、P50、P90、最长、未完成、占比数字与条）、最近工具调用（日期与工具下拉、全部 / 失败 / 慢过滤芯片、失败原因分类条、时间 `MM-DD HH:MM:SS`、失败分类标签与错误首行）。
 - 行为：工具链转移（A → B 的次数与占比）、连续调用（连续段数、最长段长度、连续调用占比）、重复调用（总数与前三组）——带日期筛选；24 小时活跃时段与最活跃时段；按专家的回合与工具表。
 - 页头有「Token 账本见官方 Token 统计」入口，跳到官方 `/token-usage` 页面。
@@ -70,7 +70,7 @@ node --test ui/src/trajectory.test.mjs ui/src/analytics.test.mjs
 
 ## English summary
 
-Runtime Health 0.2.1 is a frontend-only Octop app that shows only the runtime statistics the official Token usage page does not have: tool reliability (failures, failure-category counts and labels, P50/P90/max latency, incomplete calls), turn outcomes (success, failed, aborted, limit reached, unfinished) with mapped failure reasons, turn and model response latency distributions, latency composition (model / tool / unattributed), tool chains, consecutive tool runs, repeat calls, active hours and per-expert tool usage. It reads Octop's existing trajectory API through the host proxy, so authentication, per-user scope and shared-expert visibility stay with Octop.
+Runtime Health 0.2.2 is a frontend-only Octop app that shows only the runtime statistics the official Token usage page does not have: tool reliability (failures, failure-category counts and labels, P50/P90/max latency, incomplete calls), turn outcomes (success, failed, aborted, limit reached, unfinished) with mapped failure reasons, turn and model response latency distributions, latency composition (model / tool / unattributed), tool chains, consecutive tool runs, repeat calls, active hours and per-expert tool usage. It reads Octop's existing trajectory API through the host proxy, so authentication, per-user scope and shared-expert visibility stay with Octop.
 
 Four cards (slowest turns, abnormal turns, recent tool calls, tool chains and repeats) each have an independent day filter (all / every day present in the sample, server timezone, `MM-DD`, newest first); filtering only affects that card, while KPIs, the tool leaderboard, by-expert, model latency and active hours always cover the whole window. Recent tool calls also have a tool filter that is two-way synced with clicking a tool leaderboard row. Long lists and tables scroll inside their cards (about 400px on desktop, 320px on mobile) with sticky table headers, so the page does not grow with the number of rows. The page itself carries data only; the caveats live here in the README.
 

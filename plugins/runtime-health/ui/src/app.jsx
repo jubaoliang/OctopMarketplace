@@ -717,7 +717,7 @@ export function setup(host) {
                   ))}
                 </div>
                 <div className="ui-usage-divider" />
-                <div className="ui-usage-card-title" style={{ fontSize: 13, marginBottom: 8 }}>
+                <div className="ui-usage-card-title" style={{ fontSize: 13, marginBottom: 6 }}>
                   {t.turnReasons}
                 </div>
                 {view.turnReasons.length ? (
@@ -825,57 +825,13 @@ export function setup(host) {
         <div className="ui-usage-grid-2">
           <Card title={t.turnDuration}>
             {view.turnStats.count ? (
-              <>
-                <Bars
-                  items={bucketItems}
-                  testIdOf={(item) => `turn-duration-bucket-${item.index}`}
-                  valueOf={(item) => item.count}
-                  labelOf={(item) => item.label}
-                  ariaOf={(item) => `${item.label}: ${fmtInt(item.count)}`}
-                />
-                <div className="ui-usage-divider" />
-                <div className="ui-usage-card-head" style={{ marginBottom: 8 }}>
-                  <div className="ui-usage-card-title" style={{ fontSize: 13 }}>
-                    {t.slowestTurns}
-                  </div>
-                  <Select
-                    label={t.filterDate}
-                    value={daySlowest}
-                    onChange={setDaySlowest}
-                    options={dayOptions}
-                    allLabel={t.filterAllDates}
-                  />
-                </div>
-                {slowestList.length ? (
-                  <ScrollBody tag="ul" className="ui-usage-list">
-                    {slowestList.map((turn, index) => (
-                    <li
-                      key={`${turn.agent_id}-${turn.thread_id}-${turn.key}-${index}`}
-                      className="ui-usage-slow-row"
-                      data-testid={`slow-turn-${index + 1}`}
-                      data-value={rawValue(turn.duration_ms)}
-                    >
-                      <span className="ui-usage-rank">{index + 1}</span>
-                      <span className="ui-usage-turn-time">{fmtDateTime(turn.lastTs, view.sample.timezone)}</span>
-                      <span className="ui-usage-slow-expert" title={turn.agent_name}>
-                        {turn.agent_name}
-                      </span>
-                      <span className="ui-usage-turn-dur">{fmtMs(turn.duration_ms)}</span>
-                        <span className="ui-usage-turn-link">
-                          {turn.thread_id ? (
-                            <ChatLink
-                              onClick={() => host.navigate(`/chat/${turn.agent_id}/${turn.thread_id}`)}
-                              label={t.chat}
-                            />
-                          ) : null}
-                        </span>
-                      </li>
-                    ))}
-                  </ScrollBody>
-                ) : (
-                  <div className="ui-usage-sub2">{t.noDurations}</div>
-                )}
-              </>
+              <Bars
+                items={bucketItems}
+                testIdOf={(item) => `turn-duration-bucket-${item.index}`}
+                valueOf={(item) => item.count}
+                labelOf={(item) => item.label}
+                ariaOf={(item) => `${item.label}: ${fmtInt(item.count)}`}
+              />
             ) : (
               <Empty body={t.noDurations} />
             )}
@@ -931,50 +887,95 @@ export function setup(host) {
           </Card>
         </div>
 
-        <Card title={t.modelLatency}>
-          {view.modelRows.length ? (
-            <div className="ui-usage-table-wrap">
-              <table className="ui-usage-table ui-usage-table-cards">
-                <thead>
-                  <tr>
-                    <th scope="col">{t.colModel}</th>
-                    <th scope="col" className="ui-usage-num">{t.colSamples}</th>
-                    <th scope="col" className="ui-usage-num">{t.subP50}</th>
-                    <th scope="col" className="ui-usage-num">{t.subP90}</th>
-                    <th scope="col" className="ui-usage-num">{t.colAvg}</th>
-                    <th scope="col" className="ui-usage-num">{t.subMax}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {view.modelRows.map((row) => (
-                    <tr
-                      key={row.model}
-                      data-testid={`model-latency-${row.model}`}
-                      data-count={rawValue(row.count)}
-                      data-p50={rawValue(row.p50)}
-                      data-p90={rawValue(row.p90)}
-                      data-avg={rawValue(row.avg)}
-                      data-max={rawValue(row.max)}
-                    >
-                      <td>
-                        <span className="ui-usage-name">
-                          {row.model === UNLABELED_MODEL ? t.unlabeledModel : row.model}
-                        </span>
-                      </td>
-                      <td className="ui-usage-num" data-label={t.colSamples}>{fmtInt(row.count)}</td>
-                      <td className="ui-usage-num" data-label={t.subP50}>{fmtMs(row.p50)}</td>
-                      <td className="ui-usage-num" data-label={t.subP90}>{fmtMs(row.p90)}</td>
-                      <td className="ui-usage-num" data-label={t.colAvg}>{fmtMs(row.avg)}</td>
-                      <td className="ui-usage-num" data-label={t.subMax}>{fmtMs(row.max)}</td>
+        <div className="ui-usage-grid-2">
+          <Card
+            title={t.slowestTurns}
+            right={
+              <Select
+                label={t.filterDate}
+                value={daySlowest}
+                onChange={setDaySlowest}
+                options={dayOptions}
+                allLabel={t.filterAllDates}
+              />
+            }
+          >
+            {slowestList.length ? (
+              <ScrollBody tag="ul" className="ui-usage-list">
+                {slowestList.map((turn, index) => (
+                  <li
+                    key={`${turn.agent_id}-${turn.thread_id}-${turn.key}-${index}`}
+                    className="ui-usage-slow-row"
+                    data-testid={`slow-turn-${index + 1}`}
+                    data-value={rawValue(turn.duration_ms)}
+                  >
+                    <span className="ui-usage-rank">{index + 1}</span>
+                    <span className="ui-usage-turn-time">{fmtDateTime(turn.lastTs, view.sample.timezone)}</span>
+                    <span className="ui-usage-slow-expert" title={turn.agent_name}>
+                      {turn.agent_name}
+                    </span>
+                    <span className="ui-usage-turn-dur">{fmtMs(turn.duration_ms)}</span>
+                    <span className="ui-usage-turn-link">
+                      {turn.thread_id ? (
+                        <ChatLink
+                          onClick={() => host.navigate(`/chat/${turn.agent_id}/${turn.thread_id}`)}
+                          label={t.chat}
+                        />
+                      ) : null}
+                    </span>
+                  </li>
+                ))}
+              </ScrollBody>
+            ) : (
+              <Empty body={t.noDurations} />
+            )}
+          </Card>
+
+          <Card title={t.modelLatency}>
+            {view.modelRows.length ? (
+              <div className="ui-usage-table-wrap">
+                <table className="ui-usage-table ui-usage-table-cards">
+                  <thead>
+                    <tr>
+                      <th scope="col">{t.colModel}</th>
+                      <th scope="col" className="ui-usage-num">{t.colSamples}</th>
+                      <th scope="col" className="ui-usage-num">{t.subP50}</th>
+                      <th scope="col" className="ui-usage-num">{t.subP90}</th>
+                      <th scope="col" className="ui-usage-num">{t.colAvg}</th>
+                      <th scope="col" className="ui-usage-num">{t.subMax}</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <Empty body={t.noModelRows} />
-          )}
-        </Card>
+                  </thead>
+                  <tbody>
+                    {view.modelRows.map((row) => (
+                      <tr
+                        key={row.model}
+                        data-testid={`model-latency-${row.model}`}
+                        data-count={rawValue(row.count)}
+                        data-p50={rawValue(row.p50)}
+                        data-p90={rawValue(row.p90)}
+                        data-avg={rawValue(row.avg)}
+                        data-max={rawValue(row.max)}
+                      >
+                        <td>
+                          <span className="ui-usage-name">
+                            {row.model === UNLABELED_MODEL ? t.unlabeledModel : row.model}
+                          </span>
+                        </td>
+                        <td className="ui-usage-num" data-label={t.colSamples}>{fmtInt(row.count)}</td>
+                        <td className="ui-usage-num" data-label={t.subP50}>{fmtMs(row.p50)}</td>
+                        <td className="ui-usage-num" data-label={t.subP90}>{fmtMs(row.p90)}</td>
+                        <td className="ui-usage-num" data-label={t.colAvg}>{fmtMs(row.avg)}</td>
+                        <td className="ui-usage-num" data-label={t.subMax}>{fmtMs(row.max)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <Empty body={t.noModelRows} />
+            )}
+          </Card>
+        </div>
       </div>
     );
 
@@ -1302,7 +1303,7 @@ export function setup(host) {
                   showCounts={false}
                   tall
                 />
-                <div className="ui-usage-inline-stats" style={{ marginTop: 10 }}>
+                <div className="ui-usage-inline-stats" style={{ marginTop: 8 }}>
                   <span className="ui-usage-nowrap">
                     {t.busiestHour}{" "}
                     <b>{view.busiestHour === null ? t.dash : fmtHour(view.busiestHour)}</b>
