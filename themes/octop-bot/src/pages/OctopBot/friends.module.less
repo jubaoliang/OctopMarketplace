@@ -1,0 +1,309 @@
+/* Friends tab, friend panels and the one-to-one friend chat. */
+.tabs {
+  margin: 4px 12px 8px;
+}
+/* A rounded track with a soft white pill that slides between Bot and Friends, like the phone apps. */
+.tabs :global(.octop-segmented) {
+  width: 100%;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--fn-bg-hover);
+}
+.tabs :global(.octop-segmented-group) > * {
+  flex: 1;
+}
+.tabs :global(.octop-segmented-item),
+.tabs :global(.octop-segmented-thumb) {
+  border-radius: 999px;
+}
+.tabs :global(.octop-segmented-item-label) {
+  min-height: 30px;
+  line-height: 30px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fn-text-secondary);
+  transition: color 0.2s ease;
+}
+.tabs :global(.octop-segmented-item:hover:not(.octop-segmented-item-selected)) {
+  background: transparent;
+}
+.tabs :global(.octop-segmented-item:hover .octop-segmented-item-label) {
+  color: var(--fn-text-primary);
+}
+.tabs :global(.octop-segmented-item-selected),
+.tabs :global(.octop-segmented-thumb) {
+  background: var(--fn-bg-elevated);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.06);
+}
+:global([data-theme="dark"]) .tabs :global(.octop-segmented-item-selected),
+:global([data-theme="dark"]) .tabs :global(.octop-segmented-thumb) {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.tabs :global(.octop-segmented-item-selected .octop-segmented-item-label) {
+  color: var(--fn-text-primary);
+  font-weight: 600;
+}
+.tabLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.count {
+  min-width: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #e5484d;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #12a36f;
+  color: #fff;
+  font-weight: 600;
+  object-fit: cover;
+}
+.toolIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--bot-hover, var(--fn-bg-hover));
+  color: var(--bot-ink, var(--fn-text-primary));
+}
+.guide {
+  margin: 8px 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bot-hover, var(--fn-bg-hover));
+  color: var(--bot-muted, var(--fn-text-secondary));
+  font-size: 13px;
+  line-height: 1.6;
+}
+.guide strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--bot-ink, var(--fn-text-primary));
+  font-size: 14px;
+}
+.guide button {
+  margin-top: 10px;
+}
+.panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px clamp(16px, 4vw, 40px) 40px;
+}
+.panelInner {
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.panel h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--fn-border-primary);
+}
+.person:last-child {
+  border-bottom: 0;
+}
+.personText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.personText strong,
+.personText small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.personText small,
+.muted {
+  color: var(--fn-text-secondary);
+  font-size: 12px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.profileHead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.profileHead h2 {
+  overflow-wrap: anywhere;
+}
+.qr {
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+  width: fit-content;
+  margin: 0 auto;
+}
+.linkRow {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.linkRow :global(.octop-input) {
+  min-width: 0;
+}
+
+/* Chat room */
+.chat {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.chatHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--fn-border-primary);
+}
+.chatHeader strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+}
+.message[data-mine="true"] {
+  flex-direction: row-reverse;
+}
+.bubbleWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  max-width: min(72%, 560px);
+}
+.message[data-mine="true"] .bubbleWrap {
+  align-items: flex-end;
+}
+.bubble {
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--fn-bg-hover);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.message[data-mine="true"] .bubble {
+  background: #2f7cf6;
+  color: #fff;
+}
+.message[data-pending="true"] .bubble {
+  opacity: 0.6;
+}
+.images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.images img {
+  max-width: 220px;
+  max-height: 220px;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fn-text-secondary);
+  font-size: 11px;
+}
+.meta button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.system {
+  align-self: center;
+  color: var(--fn-text-secondary);
+  font-size: 12px;
+}
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--fn-border-primary);
+}
+.composer textarea {
+  flex: 1;
+}
+.emojiGrid {
+  display: grid;
+  grid-template-columns: repeat(8, 36px);
+  max-height: 232px;
+  overflow-y: auto;
+  gap: 2px;
+}
+.emojiGrid button {
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 22px;
+  line-height: 36px;
+  cursor: pointer;
+}
+.emojiGrid button:hover,
+.emojiGrid button:focus-visible {
+  background: var(--fn-bg-secondary);
+}

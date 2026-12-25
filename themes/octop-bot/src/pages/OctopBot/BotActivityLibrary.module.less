@@ -1,0 +1,132 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.spin {
+  display: block;
+  margin: 14px auto;
+}
+.headingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 4px;
+  .heading {
+    margin: 0;
+  }
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+.heading {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fn-text-secondary);
+  margin: 12px 0 6px;
+}
+.empty,
+.error {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--fn-text-secondary);
+}
+.error {
+  color: var(--ant-color-error, #ff4d4f);
+}
+.card,
+.files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.card {
+  border: 1px solid var(--fn-border);
+  border-radius: 12px;
+  overflow: hidden;
+  > li + li {
+    border-top: 1px solid var(--fn-border);
+  }
+}
+.job {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+.glyph {
+  flex: none;
+  color: var(--fn-text-secondary);
+}
+.text {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  strong,
+  small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  strong {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  small {
+    font-size: 12px;
+    color: var(--fn-text-secondary);
+  }
+}
+.more,
+.file {
+  border: 0;
+  background: transparent;
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+  &:focus-visible {
+    outline: 2px solid var(--fn-text-brand);
+    outline-offset: -2px;
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.65;
+  }
+}
+.more {
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--fn-text-secondary);
+}
+.more:hover:not(:disabled),
+.file:hover:not(:disabled) {
+  background: var(--fn-bg-hover);
+}
+.file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 6px;
+  border-radius: 8px;
+  font-size: 13px;
+  > span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .more,
+  .file {
+    transition: none;
+  }
+}

@@ -1,0 +1,646 @@
+.conversation.conversation {
+  --chat-column-max: 780px;
+  --chat-column-pad-x: clamp(12px, 3vw, 38px);
+  min-width: 0;
+  background: var(--bot-paper, var(--fn-bg-primary));
+}
+.conversation .chatContent {
+  background: transparent;
+}
+.conversation [data-message-list-inner] {
+  --chat-column-max: 780px;
+  --chat-msg-avatar-slot: 0px;
+  --chat-msg-gutter: 0px;
+  box-sizing: border-box;
+  width: min(100%, calc(780px + 2 * var(--chat-column-pad-x)));
+  margin-inline: auto;
+  padding-inline: var(--chat-column-pad-x);
+}
+.firstConversation {
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+  padding: 6px var(--chat-column-pad-x) 20px;
+}
+.introduction {
+  box-sizing: border-box;
+  width: min(100%, 780px);
+  margin: 0 auto 14px;
+}
+.creation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 24px;
+  margin: 1px 0;
+  font-size: 12px;
+  color: var(--bot-muted, var(--fn-text-tertiary));
+}
+.creation a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--bot-muted, var(--fn-text-secondary));
+  text-decoration: none;
+}
+.creation a:hover,
+.creation a:focus-visible {
+  color: var(--bot-ink, var(--fn-text-primary));
+  text-decoration: underline;
+}
+.creationAvatars {
+  display: inline-flex;
+  align-items: center;
+}
+.creationAvatars > span + span {
+  margin-left: -5px;
+}
+.date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0 22px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--bot-muted, var(--fn-text-tertiary));
+  font-variant-numeric: tabular-nums;
+}
+.greetingRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.greetingAvatar {
+  display: none;
+}
+.greetingContent {
+  min-width: 0;
+  max-width: min(78%, 600px);
+}
+.greetingContent > .incoming {
+  white-space: pre-line;
+}
+.incoming,
+.outgoing {
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  padding: 10px 14px;
+  font-size: var(--bot-text-size, 14px);
+  line-height: 1.65;
+  border: 0;
+  border-radius: 15px;
+  box-shadow: none;
+}
+.outgoing blockquote {
+  color: inherit;
+  border-inline-start-color: currentColor;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.quotedReply {
+  --fn-text-primary: var(--bot-outgoing-ink);
+  --fn-text-secondary: var(--bot-outgoing-ink);
+  --fn-text-tertiary: var(--bot-outgoing-ink);
+  --fn-bg-secondary: color-mix(
+    in srgb,
+    var(--bot-outgoing-ink) 10%,
+    var(--bot-outgoing)
+  );
+  --fn-bg-tertiary: var(--fn-bg-secondary);
+  --fn-primary: var(--bot-outgoing-ink);
+  white-space: normal;
+}
+.incoming {
+  background: var(--bot-incoming, var(--fn-bg-secondary));
+  border: 0;
+  border-radius: 18px;
+  color: var(--bot-ink, var(--fn-text-primary));
+}
+.outgoing {
+  border-radius: 18px;
+  background: var(--bot-outgoing, #222);
+  color: var(--bot-outgoing-ink, white);
+}
+// One-to-one chats show no sender avatar next to the bubbles.
+.conversation [class*="avatarCol"] {
+  display: none;
+}
+.conversation .botMessage,
+.conversation .userMessage {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0;
+  margin: 0 0 var(--bot-message-gap, 13px);
+}
+.conversation .botMessage > .body {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  max-width: min(94%, 680px);
+}
+.conversation .userMessage > .body {
+  grid-column: 1 / -1;
+  justify-self: end;
+  max-width: min(78%, 610px);
+}
+.conversation .body .incoming,
+.conversation .body .outgoing {
+  padding: 11px 15px;
+  font-size: var(--bot-text-size, 14px);
+  line-height: 1.65;
+}
+.conversation .body .incoming,
+[data-role="assistant"] .incoming {
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  min-width: 0;
+  max-width: 100%;
+  :is(p, li) {
+    line-height: var(--bot-reply-line-height, 1.75);
+  }
+  :is(h1, h2, h3) {
+    margin-block: 1.25em 0.45em;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  :is(h1, h2, h3):first-child {
+    margin-top: 0;
+  }
+  hr {
+    height: 1px;
+    border: none;
+    background: var(--fn-border-secondary);
+    margin: 1.15em 0;
+  }
+  table {
+    line-height: 1.55;
+  }
+  table :is(td, th) {
+    vertical-align: top;
+    padding: 9px 12px;
+  }
+  table th {
+    background: var(--bot-paper, var(--fn-bg-primary));
+    color: var(--fn-text-primary);
+  }
+  table :is(td, th):first-child {
+    min-inline-size: 4.5em;
+  }
+}
+.conversation .botMessage > .body {
+  max-width: min(100%, 760px);
+}
+.conversation .botMessage .actions {
+  position: static;
+  margin-block-start: 5px;
+}
+.conversation .body .outgoing {
+  border-radius: 18px;
+  background: var(--bot-outgoing, #222);
+  color: var(--bot-outgoing-ink, white);
+}
+// One assistant turn: short bubbles stacked tightly, as in a messenger.
+.turn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 13px;
+}
+.conversation .turn .botMessage {
+  margin: 0;
+  width: 100%;
+}
+.pinnedTool {
+  width: min(94%, 680px);
+}
+// Hover icons sit beside the bubble, so showing them never moves the flow.
+.conversation .body {
+  position: relative;
+}
+.actions {
+  position: absolute;
+  bottom: 4px;
+  inset-inline-start: calc(100% + 6px);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--bot-muted, var(--fn-text-tertiary));
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.userMessage .actions {
+  inset-inline-start: auto;
+  inset-inline-end: calc(100% + 6px);
+}
+.botMessage:hover .actions,
+.userMessage:hover .actions,
+.actions:focus-within,
+.actions:has([aria-expanded="true"]) {
+  opacity: 1;
+}
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.actions button:hover {
+  background: var(--bot-incoming, var(--fn-bg-secondary));
+  color: var(--bot-ink, var(--fn-text-primary));
+}
+@media (hover: none) {
+  .actions {
+    opacity: 1;
+  }
+}
+.incoming :is(p, li) {
+  line-height: 1.72;
+}
+.incoming :is(h2, h3) {
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.incoming :is(pre, table),
+.outgoing :is(pre, table) {
+  max-width: 100%;
+}
+.liveStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--bot-muted);
+  font-size: 11px;
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--bot-color, currentColor);
+  }
+}
+// Working line: the Bot's animated avatar and a shimmering task title.
+.working {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  margin: 2px 0 12px;
+  padding-left: 4px;
+}
+.workingAvatar {
+  display: inline-flex;
+  flex: none;
+}
+.workingTime {
+  flex: none;
+  color: var(--bot-muted, var(--fn-text-tertiary));
+  font-variant-numeric: tabular-nums;
+}
+.workingTitle {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--bot-muted, var(--fn-text-tertiary));
+  background: linear-gradient(
+      100deg,
+      var(--bot-muted, #7f7f7f) 35%,
+      var(--bot-ink, #181818) 50%,
+      var(--bot-muted, #7f7f7f) 65%
+    )
+    0 0 / 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workingTitle {
+    animation: workingShimmer 2.2s linear infinite;
+  }
+  @keyframes workingShimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -150% 0;
+    }
+  }
+}
+.conversation [data-generation-status] {
+  justify-self: start;
+  padding: 5px 10px;
+  border-radius: 12px;
+  background: var(--bot-incoming);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .conversation [data-generation-status] > span {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .liveStatus::before {
+    animation: typingPulse 1.3s ease-in-out infinite alternate;
+  }
+  @keyframes typingPulse {
+    to {
+      opacity: 0.4;
+      transform: scale(0.75);
+    }
+  }
+}
+.connect,
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  margin-top: 10px;
+}
+.connect {
+  color: var(--bot-muted, var(--fn-text-tertiary));
+  font-size: 12px;
+  line-height: 1.55;
+}
+.connect button,
+.start,
+.suggestions button,
+.model {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.connect button,
+.start {
+  background: transparent;
+  border: 0;
+  padding: 2px 0;
+  color: var(--fn-text-brand);
+}
+.start {
+  margin-top: 8px;
+}
+.suggestions {
+  gap: 6px;
+}
+.suggestions button {
+  background: var(--bot-card, transparent);
+  color: var(--bot-ink, var(--fn-text-secondary));
+  border: 1px solid var(--bot-line, var(--fn-border-primary));
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.suggestions button:hover,
+.model:hover {
+  background: var(--bot-incoming, var(--fn-bg-hover));
+}
+.suggestions svg {
+  color: var(--bot-muted, var(--fn-text-tertiary));
+}
+.conversation .composer {
+  background: transparent;
+  padding: 7px var(--chat-column-pad-x)
+    max(12px, env(safe-area-inset-bottom, 0px));
+}
+.composerShell {
+  box-sizing: border-box;
+  border: 1px solid var(--bot-line, var(--fn-border-primary));
+  border-radius: 17px;
+  background: var(--bot-card, var(--fn-bg-elevated));
+  box-shadow: var(--bot-shadow);
+}
+.composer .composerShell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0 5px;
+  align-items: end;
+  min-width: 0;
+  /* Octop's composer card is at least 140px tall; the Bot composer is one row. */
+  min-height: 0;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 6px 7px;
+  border-radius: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+/* Octop's composer card restyles its hover and focus (darker border, elevated
+   background, shadow); the Bot composer keeps its own. */
+.composer .composerShell:hover,
+.composer .composerShell:focus-within {
+  border-color: var(--bot-line, var(--fn-border-primary));
+  border-radius: 24px;
+  background: var(--bot-card, var(--fn-bg-elevated));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.composer .composerShell:focus-within {
+  border-color: color-mix(in srgb, var(--bot-line) 60%, var(--bot-muted));
+}
+.composerShell > * {
+  grid-column: 1 / -1;
+}
+.composerShell > .inputRow {
+  grid-column: 2;
+  order: 2;
+  min-width: 0;
+  align-self: center;
+}
+.composer .composerActions {
+  display: contents;
+}
+.composer .leading {
+  grid-column: 1;
+  order: 1;
+}
+.composer .trailing {
+  grid-column: 3;
+  order: 3;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.composer .leading button,
+.composer .trailing button:not(.model) {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+}
+.composer .leading button {
+  background: var(--bot-incoming, var(--fn-bg-secondary));
+  color: var(--bot-muted, var(--fn-text-secondary));
+  border: 0;
+}
+/* Octop's composer icons are dark with a thin ring; the Bot ones stay muted. */
+.composer .trailing button:not(.model):not(.send) {
+  color: var(--bot-muted, var(--fn-text-secondary));
+  border: 0;
+}
+.inputText.inputText {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: 32px;
+  height: 32px;
+  padding: 6px 1px;
+  line-height: 20px;
+  font-size: 14px;
+  margin: 0;
+  border: 0;
+}
+.model {
+  min-width: 0;
+  max-width: 180px;
+  color: var(--bot-muted, var(--fn-text-secondary));
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+  padding: 5px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+.model span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.model svg {
+  flex: none;
+}
+.send,
+.composer .send {
+  border: 0;
+  background: var(--bot-outgoing, #191919);
+  color: var(--bot-outgoing-ink, white);
+}
+.composer .send:disabled {
+  background: var(--bot-incoming, var(--fn-bg-secondary));
+  color: var(--bot-muted, var(--fn-text-tertiary));
+  box-shadow: none;
+}
+.menuSetting {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 10px;
+  font-size: 13px;
+}
+@container chat-main (max-width: 520px) {
+  .conversation .botMessage > .body,
+  .greetingContent {
+    max-width: 94%;
+  }
+  .conversation .userMessage > .body {
+    max-width: 87%;
+  }
+  .model {
+    max-width: 82px;
+  }
+}
+
+.mediaTask {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+  width: min(100%, 340px);
+  padding: 10px 13px;
+  margin-block: 3px;
+  border: 1px solid var(--bot-line, var(--fn-border));
+  border-radius: 12px;
+  color: var(--bot-ink, var(--fn-text-primary));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mediaTask[aria-busy="true"] {
+    background-image: linear-gradient(
+      105deg,
+      transparent 25%,
+      var(--fn-bg-secondary) 50%,
+      transparent 75%
+    );
+    background-size: 250% 100%;
+    animation: mediaGeneration 2.4s ease-in-out infinite;
+  }
+  @keyframes mediaGeneration {
+    from {
+      background-position: 150% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+}
+.mediaTask > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.mediaTaskBody {
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+}
+.mediaTaskMeta,
+.mediaTaskProgress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.mediaTaskMeta,
+.mediaTaskProgress,
+.mediaTaskBody small {
+  font-size: 12px;
+  color: var(--bot-muted, var(--fn-text-secondary));
+  font-variant-numeric: tabular-nums;
+}
+.mediaTaskBody small {
+  display: block;
+  margin-top: 3px;
+}
+.mediaTaskProgress progress {
+  flex: 1;
+  min-width: 40px;
+  height: 6px;
+  accent-color: var(--bot-accent, currentColor);
+}
+
+// Settings → Appearance: density and message layout (see settings/appearance.ts).
+:global(html[data-bot-density="compact"]) {
+  --bot-message-gap: 6px;
+  --bot-reply-line-height: 1.6;
+}
+:global(html[data-bot-density="comfortable"]) {
+  --bot-message-gap: 22px;
+  --bot-reply-line-height: 1.9;
+}
+// Bubble layout: Bot replies sit on a tinted card like the user's own messages.
+:global(html[data-bot-messages="bubble"])
+  .conversation
+  .botMessage
+  .body
+  .incoming {
+  padding: 11px 15px;
+  border-radius: 18px;
+  background: var(--bot-incoming, var(--fn-bg-secondary));
+}
