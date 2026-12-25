@@ -43,6 +43,8 @@ plugins/<id>/
 
 `plugin.yaml` needs `id`, `version`, `name`, `description`, `entry`, and `kind`.
 
+`name` and `description` are the Chinese text. Add `name_en` and `description_en` for the English text shown on the market portal. If `name_en` is missing, the build falls back to the Chinese text and prints a warning.
+
 ## Add a theme
 
 A theme is a complete frontend (not a CSS skin). Commit the source and a `package.json` manifest that records how to build it, the same way a DSH plugin manifest records its package. Leave build output out of the repository. After a local build, Octop loads `theme.json`. A working example is `themes/theme-starter/`.

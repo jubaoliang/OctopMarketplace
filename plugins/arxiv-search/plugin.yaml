@@ -2,6 +2,8 @@ id: arxiv-search
 version: 0.1.0
 name: arXiv 论文查询
 description: 查询 arXiv 论文的标题、作者、摘要和原文链接，无需 API Key
+name_en: arXiv Search
+description_en: Look up arXiv paper titles, authors, abstracts, and links. No API key.
 icon: icon.svg
 group: tools
 kind: tool

@@ -2,6 +2,8 @@ id: ip-lookup
 version: 0.1.0
 name: IP 查询
 description: 查询 IP 归属地与 ISP 信息
+name_en: IP Lookup
+description_en: Look up an IP address location and ISP.
 icon: icon.svg
 group: tools
 kind: tool

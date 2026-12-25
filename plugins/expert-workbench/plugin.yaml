@@ -2,6 +2,8 @@ id: expert-workbench
 version: 0.1.0
 name: 专家工作台
 description: 在侧边栏「应用」中查看专家工作状态、任务数、定时作业与 Token 负载
+name_en: Expert Workbench
+description_en: Show expert status, task counts, cron jobs, and token load in the Apps sidebar.
 icon: icon.svg
 group: tools
 kind: tool

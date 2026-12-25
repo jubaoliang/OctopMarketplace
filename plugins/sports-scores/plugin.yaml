@@ -2,6 +2,8 @@ id: sports-scores
 version: 0.1.0
 name: 赛况
 description: 英超等联赛近期比分（TheSportsDB）
+name_en: Sports Scores
+description_en: Recent scores for leagues such as the Premier League (TheSportsDB).
 icon: icon.svg
 group: news
 kind: tool

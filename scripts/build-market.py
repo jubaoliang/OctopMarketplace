@@ -56,74 +56,6 @@ EXPERT_SCENES = {
     "wechat-ops": "content-creation",
 }
 
-# plugin.yaml is Chinese. The portal switches these with the site language.
-PLUGIN_EN: dict[str, tuple[str, str]] = {
-    "air-quality": ("Air Quality", "Look up a city's PM2.5 and AQI."),
-    "arxiv-search": (
-        "arXiv Search",
-        "Look up arXiv paper titles, authors, abstracts, and links. No API key.",
-    ),
-    "bilibili-anime": (
-        "Bilibili Anime",
-        "Search Bilibili anime in chat, and play or switch episodes.",
-    ),
-    "color-convert": ("Color Convert", "Convert colors between HEX, RGB, and HSL."),
-    "daily-english": (
-        "Daily English",
-        "A word a day, with pronunciation, definition, and an example.",
-    ),
-    "expert-workbench": (
-        "Expert Workbench",
-        "Show expert status, task counts, cron jobs, and token load in the Apps sidebar.",
-    ),
-    "fortune": ("Fortune", "Roll dice, draw a lot, or see today's fortune as a chat card."),
-    "fun-facts": ("Fun Facts", "Random trivia and light jokes."),
-    "github-trending": (
-        "GitHub Trending",
-        "Browse rising GitHub repositories by language and time range.",
-    ),
-    "hot-topics": (
-        "Hot Topics",
-        "Weibo, Zhihu, and Hacker News hot lists as a clickable chat card.",
-    ),
-    "ip-lookup": ("IP Lookup", "Look up an IP address location and ISP."),
-    "market-quotes": (
-        "Market Quotes",
-        "Exchange rates, crypto prices, and A-share quote cards.",
-    ),
-    "meme-maker": ("Meme Maker", "Generate memes with memegen.link."),
-    "mini-games": (
-        "Mini Games",
-        "Tic-tac-toe and number guessing, with a board and hints in chat.",
-    ),
-    "movie-search": ("Movie Search", "Search anime and film entries on Bangumi."),
-    "parcel-tracker": (
-        "Parcel Tracker",
-        "Track domestic parcels, with a kuaidi100 link when lookup fails.",
-    ),
-    "pomodoro": ("Pomodoro", "Start a Pomodoro timer or countdown card in chat."),
-    "qrcode": ("QR Code", "Turn text or a link into a QR code card."),
-    "server-status": (
-        "Server Status",
-        "Show this server's OS, kernel, and CPU, memory, and disk load in chat.",
-    ),
-    "short-link": ("Short Link", "Shorten a long URL with is.gd."),
-    "slack-calendar": (
-        "Slacking Calendar",
-        "Countdown to the weekend and holidays, plus today's slacking tips.",
-    ),
-    "sports-scores": (
-        "Sports Scores",
-        "Recent scores for leagues such as the Premier League (TheSportsDB).",
-    ),
-    "tetris": ("Tetris", "Play Tetris in a chat card, with keyboard and button controls."),
-    "travel-inspire": ("Travel Ideas", "Suggest destinations and the best season by mood."),
-    "unit-convert": ("Unit Convert", "Convert length, mass, and temperature."),
-    "weather": ("Weather", "City weather and forecasts, shown as a chat card."),
-    "what-to-eat": ("What to Eat", "Suggest a dish by meal and taste."),
-    "wiki-summary": ("Wiki Summary", "Read a Wikipedia article summary."),
-}
-
 ICON_SUFFIXES = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"}
 AVATAR_SUFFIXES = (".svg", ".avif", ".png", ".webp", ".jpg", ".jpeg", ".gif")
 
@@ -225,7 +157,8 @@ def build_plugins(plugins_root: Path, market: Path) -> list[dict[str, str]]:
         stat = archive_path.stat()
         zh_name = str(raw.get("name") or plugin_id).strip() or plugin_id
         zh_description = str(raw.get("description") or "").strip()
-        en_name, en_description = PLUGIN_EN.get(plugin_id, ("", ""))
+        en_name = str(raw.get("name_en") or "").strip()
+        en_description = str(raw.get("description_en") or "").strip()
         if not en_name:
             print(f"plugin {plugin_id}: missing English name and description", file=sys.stderr)
             en_name, en_description = zh_name, zh_description
